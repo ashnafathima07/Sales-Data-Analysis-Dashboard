@@ -1,0 +1,33 @@
+import pandas as pd
+print("Program started")
+df = pd.read_csv(
+    "/Users/ashna/Desktop/Sales_Data_Analysis_Dashboard/Data/Superstore.csv",
+    encoding="latin1"
+)
+print("Dataset Shape:")
+print(df.shape)
+print("\nColumns:")
+print(df.columns)
+print("\nTotal Sales:")
+print(df['Sales'].sum())
+print("\nTotal Profit:")
+print(df['Profit'].sum())
+print("\nTop 10 Products by Sales:")
+print(df.groupby('Sub-Category')['Sales'].sum().sort_values(ascending=False).head(10))
+import matplotlib.pyplot as plt
+sales_by_category = df.groupby('Category')['Sales'].sum()
+sales_by_category.plot(kind='bar')
+plt.title("Sales by Category")
+plt.xlabel("Category")
+plt.ylabel("Sales")
+plt.tight_layout()
+plt.savefig("charts/sales_by_category.png")
+plt.show()
+profit_by_category = df.groupby('Category')['Profit'].sum()
+profit_by_category.plot(kind='bar')
+plt.title("Profit by Category")
+plt.xlabel("Category")
+plt.ylabel("Profit")
+plt.tight_layout()
+plt.savefig("charts/profit_by_category.png")
+plt.show()

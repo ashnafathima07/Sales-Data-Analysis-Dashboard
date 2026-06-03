@@ -1,0 +1,6 @@
+1. The dataset contains 9,994 sales transactions.
+2. Total sales exceeded $2.29 million.
+3. Total profit exceeded $286,000.
+4. Phones generated the highest revenue among all sub-categories.
+5. Chairs and Storage were also major contributors to sales.
+6. Sales performance varied significantly across product categories.
